@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-skin="star">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>思想星圖</title>
+<meta name="claude:search" content="思想家圖鑑網站，收錄哲學、心理、教育與社會學人物。主畫面是一張由所有人物組成的側臉；可以搜尋概念、翻閱有插畫肖像的人物圖鑑、閱讀專頁，並在關係星圖上找出兩人之間的路徑。可切換星空、古地圖與像素風格。Encyclopedia and knowledge graph of thinkers.">
+<meta name="description" content="哲學、心理、教育與社會學的思想家，以及他們如何影響彼此。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="webfont" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=IM+Fell+English:ital@0;1&family=Iansui&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<aside class="side" id="side" aria-label="選單">
+  <div class="cap"><a class="brand" href="#">思想星圖</a><button id="fold" aria-controls="side"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.500 5v14M16 9.500L13.500 12l2.500 2.500"/></svg></button></div>
+  <div class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 100-13 6.500 6.500 0 000 13zM15.500 15.500L20 20"/></svg><input id="q" type="search" placeholder="搜尋人物或概念" aria-label="搜尋人物、概念或著作" autocomplete="off"><ul class="hits" hidden></ul></div>
+  <div class="scroll"><nav class="main" aria-label="主要頁面"><a href="#" data-nav="home" title="主畫面"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>主畫面</span></a><a href="#people" data-nav="people" title="人物圖鑑"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 16c.6-2 5.4-2 6 0M12 12.500a2.300 2.300 0 100-4.600 2.300 2.300 0 000 4.600"/></svg><span>人物圖鑑</span></a><a href="#map" data-nav="map" title="星圖"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l12-1M6 7l5 11M18 6l-7 12M6 7m-2 0a2 2 0 104 0 2 2 0 10-4 0M18 6m-2 0a2 2 0 104 0 2 2 0 10-4 0M11 18m-2 0a2 2 0 104 0 2 2 0 10-4 0"/></svg><span>星圖</span></a><a href="#path" data-nav="path" title="找路徑"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19m-2 0a2 2 0 104 0 2 2 0 10-4 0M19 5m-2 0a2 2 0 104 0 2 2 0 10-4 0M7 19h8a3.500 3.500 0 000-7H9a3.500 3.500 0 010-7h8"/></svg><span>找路徑</span></a></nav></div>
+  <div class="base"><div class="skins" role="group" aria-label="畫面風格"><button data-skin-to="star" title="星空"><i></i><span>星空</span></button><button data-skin-to="map" title="古地圖"><i></i><span>古地圖</span></button><button data-skin-to="pixel" title="像素"><i></i><span>像素</span></button></div><a class="abt" href="#about">關於內容與限制</a></div>
+</aside>
+<div class="veil" id="veil"></div>
+<div class="view">
+<header class="topbar"><a class="brand" href="#">思想星圖</a><button id="seek" aria-label="搜尋"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 100-13 6.500 6.500 0 000 13zM15.500 15.500L20 20"/></svg></button><button id="menu" aria-label="選單" aria-expanded="false" aria-controls="side"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<main id="page"></main>
+<div id="map" hidden>
+  <aside id="zones" aria-label="星圖分區" hidden></aside>
+  <section class="stage" aria-label="思想家關係圖">
+    <div class="sky"><canvas id="c" role="img" aria-label="關係圖。不方便使用滑鼠時，可改用人物圖鑑瀏覽全部內容。"></canvas></div>
+    <div class="bar"><p>點名稱靠近，點人看關係</p><button id="zbtn" aria-expanded="false" aria-controls="zones">分區</button><button id="more" aria-expanded="false" aria-controls="filters">篩選</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="fit">全圖</button>
+      <div id="filters" hidden><div><span>只看領域</span><div id="fields" role="group" aria-label="只看某個領域"></div></div><div><span>顯示關係</span><div id="types" role="group" aria-label="顯示哪些關係"></div></div></div></div>
+  </section>
+  <aside id="panel" tabindex="-1" aria-label="說明" hidden></aside>
+</div>
+<footer class="foot"><p>入門導讀，引用前請再查閱原典。</p></footer>
+</div>
+<noscript>這個網站需要開啟 JavaScript。</noscript>
+<script src="data.js"></script>
+<script src="skins.js"></script>
+<script src="portraits.js"></script>
+<script src="hero.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
